@@ -1,0 +1,52 @@
+{
+  "version": "1.0",
+  "country": "Afghanistan",
+  "languages": ["en", "fa", "ps"],
+  "provinces": [
+    {
+      "id": "KAB",
+      "name": {"en": "Kabul", "fa": "كابل", "ps": "كابل"},
+      "districts": [
+        {"id": "KAB-BAG", "name": {"en": "Bagrami", "fa": "بگرامی", "ps": "بگرامی"}},
+        {"id": "KAB-PAG", "name": {"en": "Paghman", "fa": "بغمان", "ps": "بغمان"}},
+        {"id": "KAB-CEN", "name": {"en": "Kabul Center", "fa": "مرکز کابل", "ps": "د کابل مرکز"}},
+        {"id": "KAB-DAS", "name": {"en": "Dasht-e-Barchi", "fa": "دشت برچی", "ps": "دشت برچی"}}
+      ]
+    },
+    {
+      "id": "NAN",
+      "name": {"en": "Nangarhar", "fa": "ننگرهار", "ps": "ننگرهار"},
+      "districts": [
+        {"id": "NAN-JAL", "name": {"en": "Jalalabad", "fa": "جلال‌آباد", "ps": "جلال‌آباد"}},
+        {"id": "NAN-BEH", "name": {"en": "Behsud", "fa": "بهسود", "ps": "بهسود"}},
+        {"id": "NAN-KHO", "name": {"en": "Khogyani", "fa": "خوگیانی", "ps": "خوګیانی"}}
+      ]
+    },
+    {
+      "id": "HER",
+      "name": {"en": "Herat", "fa": "هرات", "ps": "هرات"},
+      "districts": [
+        {"id": "HER-CEN", "name": {"en": "Herat Center", "fa": "مرکز هرات", "ps": "د هرات مرکز"}},
+        {"id": "HER-GUZ", "name": {"en": "Guzara", "fa": "گذره", "ps": "گذره"}},
+        {"id": "HER-INJ", "name": {"en": "Injil", "fa": "انجیل", "ps": "انجیل"}}
+      ]
+    },
+    {
+      "id": "BAL",
+      "name": {"en": "Balkh", "fa": "بلخ", "ps": "بلخ"},
+      "districts": [
+        {"id": "BAL-MAZ", "name": {"en": "Mazar-e-Sharif", "fa": "مزار شریف", "ps": "مزار شریف"}},
+        {"id": "BAL-CHK", "name": {"en": "Chahar Kint", "fa": "چهار کنت", "ps": "چهار کنت"}},
+        {"id": "BAL-DEH", "name": {"en": "Dehdadi", "fa": "دهدادی", "ps": "دهدادی"}}
+      ]
+    },
+    {
+      "id": "KAN",
+      "name": {"en": "Kandahar", "fa": "قندهار", "ps": "کندهار"},
+      "districts": [
+        {"id": "KAN-CEN", "name": {"en": "Kandahar Center", "fa": "مرکز قندهار", "ps": "د کندهار مرکز"}},
+        {"id": "KAN-PAN", "name": {"en": "Panjwai", "fa": "پنجوایی", "ps": "پنجوايي"}}
+      ]
+    }
+  ]
+}

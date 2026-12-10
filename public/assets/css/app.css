@@ -1,0 +1,22 @@
+/* Morad MIS - extra utilities beyond Tailwind */
+:root { color-scheme: light; }
+body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+
+/* Touch-friendly hit areas */
+button, a, input, select, textarea { min-height: 40px; }
+
+/* Sticky first column in wide tables (mobile safety) */
+@media (max-width: 767px) {
+  table { font-size: 12px; }
+  th, td { padding: 6px 8px; }
+}
+
+/* Sidebar scroll (mobile) */
+.sidebar-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+/* Print styles for invoices */
+@media print {
+  body { background: white; }
+  aside, header, button, .no-print { display: none !important; }
+  main { padding: 0 !important; }
+}
