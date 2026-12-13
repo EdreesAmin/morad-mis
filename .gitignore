@@ -14,3 +14,6 @@ public/uploads/*
 *.save.*
 *.device-*
 .DS_Store
+
+# Node
+node_modules/
