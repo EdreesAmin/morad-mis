@@ -13,13 +13,13 @@ class EmployeeController
     public function index(): void
     {
         RoleMiddleware::handle(['super_admin', 'admin', 'manager']);
-        render('employees/index', ['employees' => Employee::all()]);
+        \render('employees/index', ['employees' => Employee::all()]);
     }
 
     public function create(): void
     {
         RoleMiddleware::handle(['super_admin', 'admin', 'manager']);
-        render('employees/form', [
+        \render('employees/form', [
             'employee' => null,
             'roles'    => $this->allRoles(),
             'errors'   => get_errors(),
@@ -33,11 +33,11 @@ class EmployeeController
 
         $v = (new Validator($_POST))->required('full_name')->required('phone');
         $createLogin = !empty($_POST['create_login']);
-        
+
         if ($createLogin) {
             $v->required('username')->required('password')->min('password', 6)->required('role_id');
         }
-        
+
         if ($v->fails()) {
             remember_old($_POST);
             set_errors($v->errors());
@@ -63,6 +63,7 @@ class EmployeeController
             'national_id'        => trim($_POST['national_id'] ?? '') ?: null,
             'photo'              => $photoPath,
             'phone'              => trim($_POST['phone']),
+            'email'              => trim($_POST['email'] ?? '') ?: null,
             'whatsapp'           => trim($_POST['whatsapp'] ?? '') ?: null,
             'address'            => trim($_POST['address'] ?? '') ?: null,
             'facebook_page_name' => trim($_POST['facebook_page_name'] ?? '') ?: null,
@@ -104,7 +105,7 @@ class EmployeeController
             flash('error', 'Employee not found.');
             redirect('index.php?page=employees');
         }
-        render('employees/show', [
+        \render('employees/show', [
             'employee' => $e,
             'salary'   => Employee::salary($id),
             'contract' => $this->currentContract($id),
@@ -120,7 +121,7 @@ class EmployeeController
             flash('error', 'Employee not found.');
             redirect('index.php?page=employees');
         }
-        render('employees/form', [
+        \render('employees/form', [
             'employee' => $e,
             'roles'    => $this->allRoles(),
             'contract' => $this->currentContract($id),
@@ -146,6 +147,7 @@ class EmployeeController
             'father_name'        => trim($_POST['father_name'] ?? '') ?: null,
             'national_id'        => trim($_POST['national_id'] ?? '') ?: null,
             'phone'              => trim($_POST['phone']),
+            'email'              => trim($_POST['email'] ?? '') ?: null,
             'whatsapp'           => trim($_POST['whatsapp'] ?? '') ?: null,
             'address'            => trim($_POST['address'] ?? '') ?: null,
             'facebook_page_name' => trim($_POST['facebook_page_name'] ?? '') ?: null,
@@ -184,7 +186,7 @@ class EmployeeController
         }
 
         $this->saveContractAndSalary($id);
-        
+
         if (empty($_SESSION['_flash'])) {
             flash('success', 'Employee updated successfully.');
         }
@@ -337,7 +339,7 @@ class EmployeeController
         if (preg_match('/^data:image\/(\w+);base64,/', $base64Data, $matches)) {
             $ext = strtolower($matches[1]);
             if ($ext === 'jpeg') $ext = 'jpg';
-            
+
             $data = substr($base64Data, strpos($base64Data, ',') + 1);
             $decoded = base64_decode($data);
             if ($decoded === false) return null;

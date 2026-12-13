@@ -7,8 +7,9 @@ class Router
 
     public function dispatch(): void
     {
-        $page   = preg_replace('/[^a-z_\-]/', '', $_GET['page']   ?? 'dashboard');
-        $action = preg_replace('/[^a-z_\-]/', '', $_GET['action'] ?? 'index');
+        // Allow a-z, A-Z, 0-9, underscore, hyphen — but nothing else (safe against path injection)
+        $page   = preg_replace('/[^a-zA-Z0-9_\-]/', '', $_GET['page']   ?? 'dashboard');
+        $action = preg_replace('/[^a-zA-Z0-9_\-]/', '', $_GET['action'] ?? 'index');
         $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
         $key    = "{$method}:{$action}";
 
@@ -42,7 +43,6 @@ class Router
         try {
             $controller->$methodName();
         } catch (\Throwable $e) {
-            // ⬇ THE FIX — discard any partial HTML the layout already buffered
             if (ob_get_level() > 0) ob_end_clean();
 
             Logger::error($e->getMessage(), [
@@ -55,10 +55,6 @@ class Router
         }
     }
 
-    /**
-     * Render a clean error page. Safe to call at any time because
-     * of the ob_start() at the top of index.php.
-     */
     private function renderError(int $code, string $message, ?\Throwable $e = null): void
     {
         if (ob_get_level() > 0) ob_end_clean();
@@ -75,7 +71,7 @@ class Router
         }
 
         echo '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Error ' . $code . '</title>';
-        echo '<script src="https://cdn.tailwindcss.com"></script></head>';
+        echo '<link rel="stylesheet" href="' . (defined('APP_URL') ? APP_URL : '') . '/public/assets/css/app.css"></head>';
         echo '<body class="bg-slate-100 min-h-screen flex items-center justify-center p-4">';
         echo '<div class="max-w-2xl w-full bg-white rounded-xl shadow p-6">';
         echo '<h1 class="text-xl font-bold text-red-600 mb-2">Error ' . $code . '</h1>';

@@ -74,6 +74,6 @@ class AuthController
      */
     public function forgot(): void
     {
-        render('auth/forgot', ['title' => 'Forgot Password']);
+        \render('auth/forgot', ['title' => 'Forgot Password']);
     }
 }

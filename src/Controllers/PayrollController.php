@@ -14,7 +14,7 @@ class PayrollController
         $year = (int) ($_GET['year'] ?? date('Y'));
         $month = (int) ($_GET['month'] ?? date('n'));
         $pid = Payroll::ensurePeriod($year, $month);
-        render('payroll/index', [
+        \render('payroll/index', [
             'periods' => Payroll::periods(), 'records' => Payroll::records($pid),
             'current' => ['year' => $year, 'month' => $month, 'id' => $pid],
         ]);

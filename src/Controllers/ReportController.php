@@ -12,7 +12,7 @@ class ReportController
         RoleMiddleware::handle(['super_admin', 'admin', 'manager']);
         $from = $_GET['from'] ?? date('Y-m-01');
         $to   = $_GET['to']   ?? date('Y-m-d');
-        render('reports/index', [
+        \render('reports/index', [
             'from' => $from, 'to' => $to,
             'profit' => ProfitCalculator::businessProfit($from, $to),
             'byStatus' => Database::fetchAll(

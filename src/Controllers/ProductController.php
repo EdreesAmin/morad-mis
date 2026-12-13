@@ -13,7 +13,7 @@ class ProductController
     public function index(): void
     {
         RoleMiddleware::handle(['super_admin', 'admin', 'manager', 'employee']);
-        render('products/index', [
+        \render('products/index', [
             'products'   => Product::all(),
             'categories' => Product::categories(),
         ]);
@@ -22,7 +22,7 @@ class ProductController
     public function create(): void
     {
         RoleMiddleware::handle(['super_admin', 'admin', 'manager']);
-        render('products/form', [
+        \render('products/form', [
             'product'    => null,
             'categories' => Product::categories(),
             'errors'     => get_errors(),
@@ -109,7 +109,7 @@ class ProductController
             $cat = Database::fetch("SELECT name FROM product_categories WHERE id = :id", [':id' => $p['category_id']]);
             $p['category_name'] = $cat['name'] ?? null;
         }
-        render('products/show', ['product' => $p]);
+        \render('products/show', ['product' => $p]);
     }
 
     public function edit(): void
@@ -121,7 +121,7 @@ class ProductController
             flash('error', 'Product not found.');
             redirect('index.php?page=products');
         }
-        render('products/form', [
+        \render('products/form', [
             'product'    => $p,
             'categories' => Product::categories(),
             'errors'     => get_errors(),

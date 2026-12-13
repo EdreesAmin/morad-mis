@@ -20,7 +20,6 @@ use App\Controllers\SettingController;
 
 return [
 
-    // ── Authentication ───────────────────────────────────────
     'login' => [
         'GET:index'         => [AuthController::class, 'index'],
         'POST:authenticate' => [AuthController::class, 'authenticate'],
@@ -32,12 +31,10 @@ return [
         'GET:index' => [AuthController::class, 'forgot'],
     ],
 
-    // ── Dashboard ────────────────────────────────────────────
     'dashboard' => [
         'GET:index' => [DashboardController::class, 'index'],
     ],
 
-    // ── Users ────────────────────────────────────────────────
     'users' => [
         'GET:index'   => [UserController::class, 'index'],
         'GET:create'  => [UserController::class, 'create'],
@@ -48,7 +45,6 @@ return [
         'POST:delete' => [UserController::class, 'delete'],
     ],
 
-    // ── Employees ────────────────────────────────────────────
     'employees' => [
         'GET:index'   => [EmployeeController::class, 'index'],
         'GET:create'  => [EmployeeController::class, 'create'],
@@ -60,7 +56,6 @@ return [
         'POST:salary' => [EmployeeController::class, 'saveSalary'],
     ],
 
-    // ── Products ─────────────────────────────────────────────
     'products' => [
         'GET:index'   => [ProductController::class, 'index'],
         'GET:create'  => [ProductController::class, 'create'],
@@ -71,7 +66,6 @@ return [
         'POST:delete' => [ProductController::class, 'delete'],
     ],
 
-    // ── Customers ────────────────────────────────────────────
     'customers' => [
         'GET:index'   => [CustomerController::class, 'index'],
         'GET:create'  => [CustomerController::class, 'create'],
@@ -82,7 +76,6 @@ return [
         'POST:delete' => [CustomerController::class, 'delete'],
     ],
 
-    // ── Orders ───────────────────────────────────────────────
     'orders' => [
         'GET:index'        => [OrderController::class, 'index'],
         'GET:create'       => [OrderController::class, 'create'],
@@ -94,13 +87,11 @@ return [
         'GET:invoice'      => [OrderController::class, 'invoice'],
     ],
 
-    // ── Shipments ────────────────────────────────────────────
     'shipments' => [
         'GET:index'  => [ShipmentController::class, 'index'],
         'POST:update'=> [ShipmentController::class, 'update'],
     ],
 
-    // ── Delivery Companies ───────────────────────────────────
     'delivery-companies' => [
         'GET:index'   => [DeliveryCompanyController::class, 'index'],
         'GET:create'  => [DeliveryCompanyController::class, 'create'],
@@ -111,13 +102,11 @@ return [
         'POST:addRate'=> [DeliveryCompanyController::class, 'addRate'],
     ],
 
-    // ── Inventory ────────────────────────────────────────────
     'inventory' => [
         'GET:index'  => [InventoryController::class, 'index'],
         'POST:adjust'=> [InventoryController::class, 'adjust'],
     ],
 
-    // ── Campaigns (sponsorships) ─────────────────────────────
     'campaigns' => [
         'GET:index'      => [CampaignController::class, 'index'],
         'GET:create'     => [CampaignController::class, 'create'],
@@ -128,41 +117,49 @@ return [
         'POST:addExpense'=> [CampaignController::class, 'addExpense'],
     ],
 
-    // ── Payroll ──────────────────────────────────────────────
     'payroll' => [
         'GET:index'    => [PayrollController::class, 'index'],
         'POST:generate'=> [PayrollController::class, 'generate'],
     ],
 
-    // ── Expenses ─────────────────────────────────────────────
     'expenses' => [
         'GET:index'  => [ExpenseController::class, 'index'],
         'POST:store' => [ExpenseController::class, 'store'],
     ],
 
-    // ── Reports ──────────────────────────────────────────────
     'reports' => [
         'GET:index' => [ReportController::class, 'index'],
     ],
 
-    // ── Locations (AJAX: provinces / districts) ──────────────
     'locations' => [
         'GET:provinces' => [LocationController::class, 'provinces'],
         'GET:districts' => [LocationController::class, 'districts'],
     ],
 
-    // ── Notifications ────────────────────────────────────────
     'notifications' => [
         'GET:index'    => [NotificationController::class, 'index'],
         'POST:markRead'=> [NotificationController::class, 'markRead'],
         'POST:markAll' => [NotificationController::class, 'markAllRead'],
     ],
 
-    // ── Settings ─────────────────────────────────────────────
     'settings' => [
-        'GET:index'    => [SettingController::class, 'index'],
-        'POST:update'  => [SettingController::class, 'update'],
-        'GET:profile'  => [SettingController::class, 'profile'],
-    ],
+        'GET:index'                => [SettingController::class, 'index'],
+        'POST:update'              => [SettingController::class, 'update'],
+        'GET:profile'              => [SettingController::class, 'profile'],
+        
+        'GET:general'              => [SettingController::class, 'businessInfo'],
+        'POST:updateBusinessInfo'  => [SettingController::class, 'updateBusinessInfo'],
+        
+        'GET:delivery-rates'       => [SettingController::class, 'deliveryRates'],
+        'POST:updateDeliveryRates' => [SettingController::class, 'updateDeliveryRates'],
 
+        'GET:appearance'            => [SettingController::class, 'comingSoon'],
+        'GET:currency'              => [SettingController::class, 'comingSoon'],
+        'GET:tax'                   => [SettingController::class, 'comingSoon'],
+        'GET:notifications-settings'=> [SettingController::class, 'comingSoon'],
+        'GET:localization'          => [SettingController::class, 'comingSoon'],
+        'GET:backup'                => [SettingController::class, 'comingSoon'],
+        'GET:security'              => [SettingController::class, 'comingSoon'],
+        'GET:about'                 => [SettingController::class, 'comingSoon'],
+    ],
 ];

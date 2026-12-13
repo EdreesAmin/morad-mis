@@ -19,7 +19,7 @@ class ShipmentController
              LEFT JOIN delivery_companies dc ON dc.id = od.delivery_company_id
              LEFT JOIN provinces p ON p.id = od.province_id
              ORDER BY od.id DESC LIMIT 200");
-        render('deliveries/index', [
+        \render('deliveries/index', [
             'shipments' => $shipments,
             'pending'   => 0,
         ]);

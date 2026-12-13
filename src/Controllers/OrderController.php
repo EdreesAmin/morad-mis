@@ -9,7 +9,6 @@ use App\Models\Customer;
 use App\Models\DeliveryCompany;
 use App\Models\Order;
 use App\Models\Product;
-use App\Services\LocationService;
 use App\Services\NotificationService;
 
 class OrderController
@@ -26,7 +25,6 @@ class OrderController
         render('orders/create', [
             'products'  => Product::active(),
             'customers' => Customer::all(),
-            'provinces' => LocationService::provinces(),
             'companies' => DeliveryCompany::active(),
         ]);
     }
@@ -36,6 +34,25 @@ class OrderController
         RoleMiddleware::handle(['super_admin', 'admin', 'manager', 'employee']);
         Csrf::verify($_POST['csrf_token'] ?? null);
 
+        // Force new customer creation
+        $nc = $_POST['new_customer'] ?? [];
+        if (empty($nc['full_name']) || empty($nc['phone'])) {
+            flash('error', 'Customer name and phone are required.');
+            redirect('index.php?page=orders&action=create');
+        }
+
+        // No duplicate check — just create the customer
+        $customerId = Customer::create([
+            'full_name'   => trim($nc['full_name']),
+            'phone'       => trim($nc['phone']),
+            'whatsapp'    => trim($nc['whatsapp'] ?? '') ?: null,
+            'province_id' => !empty($nc['province_id']) ? (int) $nc['province_id'] : null,
+            'district_id' => !empty($nc['district_id']) ? (int) $nc['district_id'] : null,
+            'address'     => trim($nc['address'] ?? '') ?: null,
+            'created_by'  => Auth::id(),
+        ]);
+
+        // ---- Items ----
         $pids  = $_POST['product_id'] ?? [];
         $qty   = $_POST['quantity'] ?? [];
         $price = $_POST['unit_price'] ?? [];
@@ -46,11 +63,14 @@ class OrderController
             redirect('index.php?page=orders&action=create');
         }
 
-        $items = []; 
+        $items = [];
         $subtotal = 0.0;
 
         foreach ($pids as $i => $pid) {
-            $p = Product::find((int) $pid);
+            $pid = (int) $pid;
+            if (!$pid) continue;
+
+            $p = Product::find($pid);
             if (!$p) continue;
 
             $q = (float) ($qty[$i] ?? 0);
@@ -58,12 +78,12 @@ class OrderController
 
             $pr = (float) ($price[$i] ?? $p['sale_price']);
             $dc = (float) ($disc[$i] ?? 0);
-            
+
             $lineTotal = ($q * $pr) - $dc;
             $subtotal += $lineTotal;
 
             $items[] = [
-                'product_id'      => (int) $pid,
+                'product_id'      => $pid,
                 'product_name'    => $p['name'],
                 'sku'             => $p['sku'],
                 'quantity'        => $q,
@@ -79,12 +99,11 @@ class OrderController
             redirect('index.php?page=orders&action=create');
         }
 
-        $orderDisc  = (float) ($_POST['discount_amount'] ?? 0);
-        $custCharge = (float) ($_POST['delivery_customer_charge'] ?? 0);
-        $delivCost  = (float) ($_POST['delivery_cost'] ?? 0);
-        $delivPayer = $_POST['delivery_payer'] ?? 'customer';
-        $total      = $subtotal - $orderDisc + $custCharge;
+        // ---- Totals ----
+        $orderDisc = (float) ($_POST['discount_amount'] ?? 0);
+        $total     = $subtotal - $orderDisc;
 
+        // ---- Employee (nullable) ----
         $empId = Auth::employeeId();
         if (!$empId) {
             $u = Database::fetch("SELECT id FROM employees WHERE user_id = :uid LIMIT 1", [':uid' => Auth::id()]);
@@ -95,20 +114,74 @@ class OrderController
 
         $oid = Order::create([
             'order_number'             => $orderNumber,
-            'customer_id'              => (int) $_POST['customer_id'],
+            'customer_id'              => $customerId,
             'employee_id'              => $empId,
             'subtotal'                 => $subtotal,
             'discount_amount'          => $orderDisc,
             'total_amount'             => $total,
-            'delivery_cost'            => $delivCost,
-            'delivery_customer_charge' => $custCharge,
-            'delivery_payer'           => $delivPayer,
+            'delivery_cost'            => 0,
+            'delivery_customer_charge' => 0,
+            'delivery_payer'           => 'customer',
             'notes'                    => $_POST['notes'] ?? null,
         ], $items);
 
-        NotificationService::notifyRole('admin', 'order', 'New order placed', 'Order #' . $orderNumber, url('orders', ['action' => 'show', 'id' => $oid]));
+        try {
+            NotificationService::notifyRole('admin', 'order', 'New order placed', 'Order #' . $orderNumber, url('orders', ['action' => 'show', 'id' => $oid]));
+        } catch (\Throwable $e) {
+            error_log('Notification failed: ' . $e->getMessage());
+        }
 
         flash('success', 'Order created successfully.');
         redirect(url('orders', ['action' => 'show', 'id' => $oid]));
+    }
+
+    public function show(): void
+    {
+        RoleMiddleware::handle(['super_admin', 'admin', 'manager', 'employee']);
+        $id = (int) ($_GET['id'] ?? 0);
+        $o = Order::find($id);
+        if (!$o) {
+            flash('error', 'Order not found.');
+            redirect('index.php?page=orders');
+        }
+        render('orders/show', [
+            'order'   => $o,
+            'items'   => Order::items($id),
+            'history' => Order::statusHistory($id),
+        ]);
+    }
+
+    public function updateStatus(): void
+    {
+        RoleMiddleware::handle(['super_admin', 'admin', 'manager']);
+        Csrf::verify($_POST['csrf_token'] ?? null);
+
+        $id = (int) ($_POST['id'] ?? 0);
+        $status = $_POST['status'] ?? '';
+        $note = $_POST['note'] ?? null;
+
+        if ($id && $status) {
+            Order::updateStatus($id, $status, $note);
+            flash('success', 'Order status updated to ' . str_replace('_', ' ', $status));
+        } else {
+            flash('error', 'Invalid status update request.');
+        }
+
+        redirect('index.php?page=orders&action=show&id=' . $id);
+    }
+
+    public function invoice(): void
+    {
+        RoleMiddleware::handle(['super_admin', 'admin', 'manager', 'employee']);
+        $id = (int) ($_GET['id'] ?? 0);
+        $o = Order::find($id);
+        if (!$o) {
+            flash('error', 'Order not found.');
+            redirect('index.php?page=orders');
+        }
+        render('orders/invoice', [
+            'order' => $o,
+            'items' => Order::items($id),
+        ]);
     }
 }

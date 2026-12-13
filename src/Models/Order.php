@@ -10,10 +10,16 @@ class Order
         return Database::fetchAll(
             "SELECT o.*,
                     c.full_name AS customer_name,
-                    e.full_name AS seller_name
+                    c.phone AS customer_phone,
+                    c.address AS customer_address,
+                    e.full_name AS seller_name,
+                    p.name AS province_name,
+                    d.name AS district_name
              FROM orders o
              JOIN customers c ON c.id = o.customer_id
              LEFT JOIN employees e ON e.id = o.employee_id
+             LEFT JOIN provinces p ON p.id = c.province_id
+             LEFT JOIN districts d ON d.id = c.district_id
              ORDER BY o.id DESC");
     }
 
@@ -38,7 +44,7 @@ class Order
     public static function items(int $orderId): array
     {
         return Database::fetchAll(
-            "SELECT oi.*, p.name AS product_name, p.sku 
+            "SELECT oi.*, p.name AS product_name, p.sku, p.image_path
              FROM order_items oi
              LEFT JOIN products p ON p.id = oi.product_id
              WHERE oi.order_id = :oid", [':oid' => $orderId]);
@@ -60,7 +66,7 @@ class Order
             $empId = $o['employee_id'] ?? null;
             if (!$empId) {
                 $u = Database::fetch(
-                    "SELECT id FROM employees WHERE user_id = :uid LIMIT 1", 
+                    "SELECT id FROM employees WHERE user_id = :uid LIMIT 1",
                     [':uid' => auth_id()]
                 );
                 $empId = $u['id'] ?? null;

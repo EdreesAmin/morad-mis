@@ -10,7 +10,7 @@ use App\Core\Csrf;
     <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
     <title><?= e(APP_NAME) ?> — Sign in</title>
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="<?= APP_URL ?>/public/assets/css/app.css">
     <script>
         tailwind.config = { darkMode: 'class' };
     </script>

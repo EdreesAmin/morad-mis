@@ -40,7 +40,7 @@ class InventoryController
              LEFT JOIN users u ON u.id = st.created_by
              ORDER BY st.id DESC LIMIT 100");
 
-        render('inventory/index', [
+        \render('inventory/index', [
             'balances' => $balances,
             'history'  => $history,
             'lowStock' => $lowStock,

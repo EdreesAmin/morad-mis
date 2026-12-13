@@ -11,7 +11,7 @@ class ExpenseController
     {
         RoleMiddleware::handle(['super_admin', 'admin', 'manager']);
         
-        render('expenses/index', [
+        \render('expenses/index', [
             'expenses'   => Expense::all(),
             'categories' => Expense::categories(),
             'errors'     => get_errors(),

@@ -3,50 +3,267 @@
   "country": "Afghanistan",
   "languages": ["en", "fa", "ps"],
   "provinces": [
-    {
-      "id": "KAB",
-      "name": {"en": "Kabul", "fa": "كابل", "ps": "كابل"},
-      "districts": [
-        {"id": "KAB-BAG", "name": {"en": "Bagrami", "fa": "بگرامی", "ps": "بگرامی"}},
-        {"id": "KAB-PAG", "name": {"en": "Paghman", "fa": "بغمان", "ps": "بغمان"}},
-        {"id": "KAB-CEN", "name": {"en": "Kabul Center", "fa": "مرکز کابل", "ps": "د کابل مرکز"}},
-        {"id": "KAB-DAS", "name": {"en": "Dasht-e-Barchi", "fa": "دشت برچی", "ps": "دشت برچی"}}
-      ]
-    },
-    {
-      "id": "NAN",
-      "name": {"en": "Nangarhar", "fa": "ننگرهار", "ps": "ننگرهار"},
-      "districts": [
-        {"id": "NAN-JAL", "name": {"en": "Jalalabad", "fa": "جلال‌آباد", "ps": "جلال‌آباد"}},
-        {"id": "NAN-BEH", "name": {"en": "Behsud", "fa": "بهسود", "ps": "بهسود"}},
-        {"id": "NAN-KHO", "name": {"en": "Khogyani", "fa": "خوگیانی", "ps": "خوګیانی"}}
-      ]
-    },
-    {
-      "id": "HER",
-      "name": {"en": "Herat", "fa": "هرات", "ps": "هرات"},
-      "districts": [
-        {"id": "HER-CEN", "name": {"en": "Herat Center", "fa": "مرکز هرات", "ps": "د هرات مرکز"}},
-        {"id": "HER-GUZ", "name": {"en": "Guzara", "fa": "گذره", "ps": "گذره"}},
-        {"id": "HER-INJ", "name": {"en": "Injil", "fa": "انجیل", "ps": "انجیل"}}
-      ]
-    },
-    {
-      "id": "BAL",
-      "name": {"en": "Balkh", "fa": "بلخ", "ps": "بلخ"},
-      "districts": [
-        {"id": "BAL-MAZ", "name": {"en": "Mazar-e-Sharif", "fa": "مزار شریف", "ps": "مزار شریف"}},
-        {"id": "BAL-CHK", "name": {"en": "Chahar Kint", "fa": "چهار کنت", "ps": "چهار کنت"}},
-        {"id": "BAL-DEH", "name": {"en": "Dehdadi", "fa": "دهدادی", "ps": "دهدادی"}}
-      ]
-    },
-    {
-      "id": "KAN",
-      "name": {"en": "Kandahar", "fa": "قندهار", "ps": "کندهار"},
-      "districts": [
-        {"id": "KAN-CEN", "name": {"en": "Kandahar Center", "fa": "مرکز قندهار", "ps": "د کندهار مرکز"}},
-        {"id": "KAN-PAN", "name": {"en": "Panjwai", "fa": "پنجوایی", "ps": "پنجوايي"}}
-      ]
-    }
+    {"id": "BAD", "name": {"en": "Badakhshan", "fa": "بدخشان", "ps": "بدخشان"}, "districts": [
+      {"id": "BAD-FAI", "name": {"en": "Faizabad", "fa": "فیض‌آباد", "ps": "فیض آباد"}},
+      {"id": "BAD-ARB", "name": {"en": "Argo", "fa": "ارگو", "ps": "ارګو"}},
+      {"id": "BAD-BAH", "name": {"en": "Baharak", "fa": "بهارک", "ps": "بهارک"}},
+      {"id": "BAD-DAR", "name": {"en": "Darwaz", "fa": "درواز", "ps": "درواز"}},
+      {"id": "BAD-ISH", "name": {"en": "Ishkashim", "fa": "اشکاشم", "ps": "اشکاشم"}},
+      {"id": "BAD-JUR", "name": {"en": "Jurm", "fa": "جرم", "ps": "جرم"}},
+      {"id": "BAD-KHA", "name": {"en": "Khash", "fa": "خاش", "ps": "خاش"}},
+      {"id": "BAD-SHA", "name": {"en": "Shahr-e-Bozorg", "fa": "شهر بزرگ", "ps": "شهر بزرگ"}}
+    ]},
+    {"id": "BDG", "name": {"en": "Badghis", "fa": "بادغیس", "ps": "بادغیس"}, "districts": [
+      {"id": "BDG-QAL", "name": {"en": "Qala-e-Naw", "fa": "قلعه‌نو", "ps": "قلعه نو"}},
+      {"id": "BDG-ABK", "name": {"en": "Ab Kamari", "fa": "آب کمری", "ps": "آب کمری"}},
+      {"id": "BDG-GHO", "name": {"en": "Ghormach", "fa": "غورماچ", "ps": "غورماچ"}},
+      {"id": "BDG-MUR", "name": {"en": "Muqur", "fa": "مقر", "ps": "مقر"}},
+      {"id": "BDG-QAD", "name": {"en": "Qadis", "fa": "قادس", "ps": "قادس"}}
+    ]},
+    {"id": "BGL", "name": {"en": "Baghlan", "fa": "بغلان", "ps": "بغلان"}, "districts": [
+      {"id": "BGL-PUL", "name": {"en": "Puli Khumri", "fa": "پل خمری", "ps": "پل خمري"}},
+      {"id": "BGL-BAG", "name": {"en": "Baghlan", "fa": "بغلان", "ps": "بغلان"}},
+      {"id": "BGL-AND", "name": {"en": "Andarab", "fa": "اندراب", "ps": "اندراب"}},
+      {"id": "BGL-DAH", "name": {"en": "Dahana-e-Ghori", "fa": "دهنه غوری", "ps": "دهنه غوري"}},
+      {"id": "BGL-DAN", "name": {"en": "Dand-e-Ghori", "fa": "دند غوری", "ps": "دند غوري"}},
+      {"id": "BGL-KHN", "name": {"en": "Khenjan", "fa": "خنجان", "ps": "خنجان"}}
+    ]},
+    {"id": "BAL", "name": {"en": "Balkh", "fa": "بلخ", "ps": "بلخ"}, "districts": [
+      {"id": "BAL-MAZ", "name": {"en": "Mazar-e-Sharif", "fa": "مزار شریف", "ps": "مزار شریف"}},
+      {"id": "BAL-BAL", "name": {"en": "Balkh", "fa": "بلخ", "ps": "بلخ"}},
+      {"id": "BAL-CHM", "name": {"en": "Chimtal", "fa": "چمتال", "ps": "چمتال"}},
+      {"id": "BAL-DAW", "name": {"en": "Dawlatabad", "fa": "دولت‌آباد", "ps": "دولت آباد"}},
+      {"id": "BAL-KHO", "name": {"en": "Khulm", "fa": "خلم", "ps": "خلم"}},
+      {"id": "BAL-SHO", "name": {"en": "Sholgara", "fa": "شولگره", "ps": "شولګره"}}
+    ]},
+    {"id": "BAM", "name": {"en": "Bamyan", "fa": "بامیان", "ps": "بامیان"}, "districts": [
+      {"id": "BAM-BAM", "name": {"en": "Bamyan", "fa": "بامیان", "ps": "بامیان"}},
+      {"id": "BAM-PAN", "name": {"en": "Panjab", "fa": "پنجاب", "ps": "پنجاب"}},
+      {"id": "BAM-SHI", "name": {"en": "Shibar", "fa": "شیبر", "ps": "شیبر"}},
+      {"id": "BAM-YAK", "name": {"en": "Yakawlang", "fa": "یکاولنگ", "ps": "یکه وولنګ"}},
+      {"id": "BAM-WAR", "name": {"en": "Waras", "fa": "ورس", "ps": "ورس"}}
+    ]},
+    {"id": "DAY", "name": {"en": "Daykundi", "fa": "دایکندی", "ps": "دایکندي"}, "districts": [
+      {"id": "DAY-NIL", "name": {"en": "Nili", "fa": "نیلی", "ps": "نیلي"}},
+      {"id": "DAY-ASH", "name": {"en": "Ashtarlay", "fa": "اشترلی", "ps": "اشترلي"}},
+      {"id": "DAY-GIZ", "name": {"en": "Gizab", "fa": "گیزاب", "ps": "ګیزاب"}},
+      {"id": "DAY-KAJ", "name": {"en": "Kajran", "fa": "کجران", "ps": "کجران"}},
+      {"id": "DAY-KHD", "name": {"en": "Khedir", "fa": "خدیر", "ps": "خدیر"}}
+    ]},
+    {"id": "FAR", "name": {"en": "Farah", "fa": "فراه", "ps": "فراه"}, "districts": [
+      {"id": "FAR-FAR", "name": {"en": "Farah", "fa": "فراه", "ps": "فراه"}},
+      {"id": "FAR-ANR", "name": {"en": "Anar Dara", "fa": "اناردره", "ps": "اناردره"}},
+      {"id": "FAR-BAK", "name": {"en": "Bakwa", "fa": "بکواه", "ps": "بکواه"}},
+      {"id": "FAR-GUL", "name": {"en": "Gulistan", "fa": "گلستان", "ps": "ګلستان"}},
+      {"id": "FAR-KHA", "name": {"en": "Khaki Safed", "fa": "خاک سفید", "ps": "خاک سفید"}},
+      {"id": "FAR-PUS", "name": {"en": "Push Rod", "fa": "پشترود", "ps": "پشترود"}}
+    ]},
+    {"id": "FYB", "name": {"en": "Faryab", "fa": "فاریاب", "ps": "فاریاب"}, "districts": [
+      {"id": "FYB-MAY", "name": {"en": "Maymana", "fa": "میمنه", "ps": "میمنه"}},
+      {"id": "FYB-AND", "name": {"en": "Andkhoy", "fa": "اندخوی", "ps": "اندخوی"}},
+      {"id": "FYB-BAL", "name": {"en": "Balcheragh", "fa": "بالا مرغاب", "ps": "بالا مرغاب"}},
+      {"id": "FYB-DAW", "name": {"en": "Dawlatabad", "fa": "دولت‌آباد", "ps": "دولت آباد"}},
+      {"id": "FYB-GHO", "name": {"en": "Ghorziwan", "fa": "غورزیوان", "ps": "غورزیوان"}},
+      {"id": "FYB-KHA", "name": {"en": "Khwaja Sabz Posh", "fa": "خواجه سبزپوش", "ps": "خواجه سبزپوش"}}
+    ]},
+    {"id": "GAZ", "name": {"en": "Ghazni", "fa": "غزنی", "ps": "غزني"}, "districts": [
+      {"id": "GAZ-GAZ", "name": {"en": "Ghazni", "fa": "غزنی", "ps": "غزني"}},
+      {"id": "GAZ-AND", "name": {"en": "Andar", "fa": "اندر", "ps": "اندر"}},
+      {"id": "GAZ-GIR", "name": {"en": "Giro", "fa": "گیرو", "ps": "ګیرو"}},
+      {"id": "GAZ-JAG", "name": {"en": "Jaghori", "fa": "جاغوری", "ps": "جاغوري"}},
+      {"id": "GAZ-MAL", "name": {"en": "Malistan", "fa": "مالستان", "ps": "مالستان"}},
+      {"id": "GAZ-QAR", "name": {"en": "Qarabagh", "fa": "قره‌باغ", "ps": "قره باغ"}}
+    ]},
+    {"id": "GHO", "name": {"en": "Ghor", "fa": "غور", "ps": "غور"}, "districts": [
+      {"id": "GHO-FIR", "name": {"en": "Firozkoh", "fa": "فیروزکوه", "ps": "فیروزکوه"}},
+      {"id": "GHO-DUL", "name": {"en": "Dulaina", "fa": "دولینه", "ps": "دولینه"}},
+      {"id": "GHO-LAL", "name": {"en": "Lal wa Sarjangal", "fa": "لال و سرجنگل", "ps": "لال و سرجنگل"}},
+      {"id": "GHO-SHA", "name": {"en": "Shahrak", "fa": "شهرک", "ps": "شهرک"}},
+      {"id": "GHO-TAY", "name": {"en": "Taywara", "fa": "تیوره", "ps": "تیوره"}}
+    ]},
+    {"id": "HEL", "name": {"en": "Helmand", "fa": "هلمند", "ps": "هلمند"}, "districts": [
+      {"id": "HEL-LAS", "name": {"en": "Lashkargah", "fa": "لشکرگاه", "ps": "لښکرګاه"}},
+      {"id": "HEL-GER", "name": {"en": "Gereshk", "fa": "گرشک", "ps": "ګرشک"}},
+      {"id": "HEL-KAJ", "name": {"en": "Kajaki", "fa": "کجکی", "ps": "کجکي"}},
+      {"id": "HEL-MUS", "name": {"en": "Musa Qala", "fa": "موسی قلعه", "ps": "موسی کلا"}},
+      {"id": "HEL-NAD", "name": {"en": "Nad Ali", "fa": "نادعلی", "ps": "نادعلي"}},
+      {"id": "HEL-SAN", "name": {"en": "Sangin", "fa": "سنگین", "ps": "سنجین"}}
+    ]},
+    {"id": "HER", "name": {"en": "Herat", "fa": "هرات", "ps": "هرات"}, "districts": [
+      {"id": "HER-HER", "name": {"en": "Herat", "fa": "هرات", "ps": "هرات"}},
+      {"id": "HER-GUZ", "name": {"en": "Guzara", "fa": "گزاره", "ps": "ګزاره"}},
+      {"id": "HER-INJ", "name": {"en": "Injil", "fa": "انجیل", "ps": "انجیل"}},
+      {"id": "HER-KAR", "name": {"en": "Karukh", "fa": "کرخ", "ps": "کرخ"}},
+      {"id": "HER-KUS", "name": {"en": "Kushk", "fa": "کشک", "ps": "کشک"}},
+      {"id": "HER-SHI", "name": {"en": "Shindand", "fa": "شین‌دند", "ps": "شیندند"}},
+      {"id": "HER-ZIN", "name": {"en": "Zinda Jan", "fa": "زنده‌جان", "ps": "ژنده جان"}}
+    ]},
+    {"id": "JAW", "name": {"en": "Jowzjan", "fa": "جوزجان", "ps": "جوزجان"}, "districts": [
+      {"id": "JAW-SHE", "name": {"en": "Sheberghan", "fa": "شبرغان", "ps": "شبرغان"}},
+      {"id": "JAW-AQB", "name": {"en": "Aqcha", "fa": "آقچه", "ps": "آقچه"}},
+      {"id": "JAW-DAR", "name": {"en": "Darzab", "fa": "درزآب", "ps": "درزآب"}},
+      {"id": "JAW-FAI", "name": {"en": "Fayzabad", "fa": "فیض‌آباد", "ps": "فیض آباد"}},
+      {"id": "JAW-KHA", "name": {"en": "Khanaqa", "fa": "خانقاه", "ps": "خانقاه"}}
+    ]},
+    {"id": "KAB", "name": {"en": "Kabul", "fa": "کابل", "ps": "کابل"}, "districts": [
+      {"id": "KAB-CEN", "name": {"en": "Kabul Center", "fa": "مرکز کابل", "ps": "د کابل مرکز"}},
+      {"id": "KAB-BAG", "name": {"en": "Bagrami", "fa": "بگرامی", "ps": "بګرامي"}},
+      {"id": "KAB-CHA", "name": {"en": "Chahar Asyab", "fa": "چهار آسیاب", "ps": "څلور آسیاب"}},
+      {"id": "KAB-DAS", "name": {"en": "Dasht-e-Barchi", "fa": "دشت برچی", "ps": "دشت برچي"}},
+      {"id": "KAB-KHA", "name": {"en": "Khak-e-Jabar", "fa": "خاک جبار", "ps": "خاک جبار"}},
+      {"id": "KAB-MUS", "name": {"en": "Musayi", "fa": "موسیی", "ps": "موسیي"}},
+      {"id": "KAB-PAG", "name": {"en": "Paghman", "fa": "پغمان", "ps": "پغمان"}},
+      {"id": "KAB-SUR", "name": {"en": "Surobi", "fa": "سروبی", "ps": "سروبي"}}
+    ]},
+    {"id": "KAN", "name": {"en": "Kandahar", "fa": "کندهار", "ps": "کندهار"}, "districts": [
+      {"id": "KAN-KAN", "name": {"en": "Kandahar", "fa": "کندهار", "ps": "کندهار"}},
+      {"id": "KAN-ARG", "name": {"en": "Arghandab", "fa": "ارغنداب", "ps": "ارغنداب"}},
+      {"id": "KAN-DAM", "name": {"en": "Daman", "fa": "دامان", "ps": "دامان"}},
+      {"id": "KAN-MAY", "name": {"en": "Maywand", "fa": "میوند", "ps": "میوند"}},
+      {"id": "KAN-PAN", "name": {"en": "Panjwayi", "fa": "پنجوایی", "ps": "پنجوایي"}},
+      {"id": "KAN-SHA", "name": {"en": "Shah Wali Kot", "fa": "شاه ولی کوت", "ps": "شاه ولي کوت"}},
+      {"id": "KAN-ZHE", "name": {"en": "Zheray", "fa": "ژیری", "ps": "ژېرې"}}
+    ]},
+    {"id": "KAP", "name": {"en": "Kapisa", "fa": "کاپیسا", "ps": "کاپیسا"}, "districts": [
+      {"id": "KAP-MAH", "name": {"en": "Mahmud-e-Raqi", "fa": "محمود راقی", "ps": "محمود راقي"}},
+      {"id": "KAP-ALA", "name": {"en": "Alasay", "fa": "الاسای", "ps": "الاسای"}},
+      {"id": "KAP-HES", "name": {"en": "Hesa Awal Kohistan", "fa": "حصه اول کوهستان", "ps": "حصه اول کوهستان"}},
+      {"id": "KAP-KOH", "name": {"en": "Koh Band", "fa": "کوه بند", "ps": "کوه بند"}},
+      {"id": "KAP-NIJ", "name": {"en": "Nijrab", "fa": "نجراب", "ps": "نجراب"}}
+    ]},
+    {"id": "KHO", "name": {"en": "Khost", "fa": "خوست", "ps": "خوست"}, "districts": [
+      {"id": "KHO-KHO", "name": {"en": "Khost", "fa": "خوست", "ps": "خوست"}},
+      {"id": "KHO-BAK", "name": {"en": "Bak", "fa": "باک", "ps": "باک"}},
+      {"id": "KHO-GUR", "name": {"en": "Gurbuz", "fa": "گربز", "ps": "ګربز"}},
+      {"id": "KHO-JAJ", "name": {"en": "Jaji Maidan", "fa": "جاجی میدان", "ps": "جاجي میدان"}},
+      {"id": "KHO-MAN", "name": {"en": "Mandozai", "fa": "مندوزی", "ps": "مندوزي"}},
+      {"id": "KHO-SAB", "name": {"en": "Sabari", "fa": "صبري", "ps": "صبري"}}
+    ]},
+    {"id": "KNR", "name": {"en": "Kunar", "fa": "کنر", "ps": "کنر"}, "districts": [
+      {"id": "KNR-ASA", "name": {"en": "Asadabad", "fa": "اسعدآباد", "ps": "اسعد آباد"}},
+      {"id": "KNR-ASA2", "name": {"en": "Asmar", "fa": "اسمار", "ps": "اسمار"}},
+      {"id": "KNR-CHA", "name": {"en": "Chapa Dara", "fa": "چپه دره", "ps": "چپه دره"}},
+      {"id": "KNR-DAN", "name": {"en": "Dangam", "fa": "دانگام", "ps": "دانګام"}},
+      {"id": "KNR-GHA", "name": {"en": "Ghazi Abad", "fa": "غازی‌آباد", "ps": "غازي آباد"}}
+    ]},
+    {"id": "KUND", "name": {"en": "Kunduz", "fa": "کندز", "ps": "کندز"}, "districts": [
+      {"id": "KUND-KUN", "name": {"en": "Kunduz", "fa": "کندز", "ps": "کندز"}},
+      {"id": "KUND-IMA", "name": {"en": "Imam Sahib", "fa": "امام صاحب", "ps": "امام صاحب"}},
+      {"id": "KUND-KHA", "name": {"en": "Khanabad", "fa": "خان‌آباد", "ps": "خان آباد"}},
+      {"id": "KUND-ALI", "name": {"en": "Ali Abad", "fa": "علی‌آباد", "ps": "علي آباد"}},
+      {"id": "KUND-CHA", "name": {"en": "Chahar Dara", "fa": "چهاردره", "ps": "څلور دره"}}
+    ]},
+    {"id": "LAG", "name": {"en": "Laghman", "fa": "لغمان", "ps": "لغمان"}, "districts": [
+      {"id": "LAG-MEH", "name": {"en": "Mihtarlam", "fa": "مهترلام", "ps": "مهترلام"}},
+      {"id": "LAG-ALI", "name": {"en": "Alingar", "fa": "علی‌نگار", "ps": "علی نګار"}},
+      {"id": "LAG-ALISH", "name": {"en": "Alishang", "fa": "علیشنگ", "ps": "علیشنگ"}},
+      {"id": "LAG-DAW", "name": {"en": "Dawlat Shah", "fa": "دولت‌شاه", "ps": "دولت شاه"}},
+      {"id": "LAG-QAR", "name": {"en": "Qarghayi", "fa": "قرغه‌یی", "ps": "قرغه یي"}}
+    ]},
+    {"id": "LOG", "name": {"en": "Logar", "fa": "لوگر", "ps": "لوګر"}, "districts": [
+      {"id": "LOG-PUL", "name": {"en": "Puli Alam", "fa": "پل علم", "ps": "پل علم"}},
+      {"id": "LOG-BAR", "name": {"en": "Baraki Barak", "fa": "برکی برک", "ps": "برکي برک"}},
+      {"id": "LOG-CHR", "name": {"en": "Charkh", "fa": "چرخ", "ps": "چرخ"}},
+      {"id": "LOG-KHA", "name": {"en": "Kharwar", "fa": "خروار", "ps": "خروار"}},
+      {"id": "LOG-MUH", "name": {"en": "Mohammad Agha", "fa": "محمد آغه", "ps": "محمد آغه"}}
+    ]},
+    {"id": "NAN", "name": {"en": "Nangarhar", "fa": "ننگرهار", "ps": "ننګرهار"}, "districts": [
+      {"id": "NAN-JAL", "name": {"en": "Jalalabad", "fa": "جلال‌آباد", "ps": "جلال آباد"}},
+      {"id": "NAN-BEH", "name": {"en": "Behsud", "fa": "بهسود", "ps": "بهسود"}},
+      {"id": "NAN-CHP", "name": {"en": "Chaparhar", "fa": "چپرهار", "ps": "چپرهر"}},
+      {"id": "NAN-GOS", "name": {"en": "Goshta", "fa": "گوشته", "ps": "ګوشته"}},
+      {"id": "NAN-KHO", "name": {"en": "Khogyani", "fa": "خوگیانی", "ps": "خوګیاني"}},
+      {"id": "NAN-KOT", "name": {"en": "Kot", "fa": "کوت", "ps": "کوت"}},
+      {"id": "NAN-MOH", "name": {"en": "Mohmand Dara", "fa": "مهمنددره", "ps": "مهمند دره"}},
+      {"id": "NAN-ROD", "name": {"en": "Rodat", "fa": "رودات", "ps": "رودات"}}
+    ]},
+    {"id": "NIM", "name": {"en": "Nimroz", "fa": "نیمروز", "ps": "نیمروز"}, "districts": [
+      {"id": "NIM-ZAR", "name": {"en": "Zaranj", "fa": "زرنج", "ps": "زرنج"}},
+      {"id": "NIM-CHA", "name": {"en": "Chahar Burjak", "fa": "چهاربرجک", "ps": "چهاربرجک"}},
+      {"id": "NIM-KAN", "name": {"en": "Kang", "fa": "کنگ", "ps": "کنګ"}},
+      {"id": "NIM-KHA", "name": {"en": "Khashrod", "fa": "خاشرود", "ps": "خاشرود"}}
+    ]},
+    {"id": "NUR", "name": {"en": "Nuristan", "fa": "نورستان", "ps": "نورستان"}, "districts": [
+      {"id": "NUR-PAR", "name": {"en": "Parun", "fa": "پارون", "ps": "پارون"}},
+      {"id": "NUR-BAR", "name": {"en": "Bargi Matal", "fa": "برگی مټال", "ps": "برګي مټال"}},
+      {"id": "NUR-DUA", "name": {"en": "Du Ab", "fa": "دوآب", "ps": "دو آب"}},
+      {"id": "NUR-KAM", "name": {"en": "Kamdesh", "fa": "کامدیش", "ps": "کامدیش"}},
+      {"id": "NUR-WAM", "name": {"en": "Wama", "fa": "وامه", "ps": "وامه"}}
+    ]},
+    {"id": "PIA", "name": {"en": "Paktia", "fa": "پکتیا", "ps": "پکتیا"}, "districts": [
+      {"id": "PIA-GAR", "name": {"en": "Gardez", "fa": "گردیز", "ps": "ګردیز"}},
+      {"id": "PIA-AHM", "name": {"en": "Ahmad Aba", "fa": "احمدآباد", "ps": "احمد آباد"}},
+      {"id": "PIA-CHM", "name": {"en": "Chamkani", "fa": "چمکنی", "ps": "چمکني"}},
+      {"id": "PIA-DAN", "name": {"en": "Dand Patan", "fa": "دند پتان", "ps": "دند پتان"}},
+      {"id": "PIA-JAJ", "name": {"en": "Jaji", "fa": "جاجی", "ps": "جاجي"}}
+    ]},
+    {"id": "PKA", "name": {"en": "Paktika", "fa": "پکتیکا", "ps": "پکتیکا"}, "districts": [
+      {"id": "PKA-SHA", "name": {"en": "Sharana", "fa": "شرن", "ps": "شرن"}},
+      {"id": "PKA-BAR", "name": {"en": "Barmal", "fa": "برمل", "ps": "برمل"}},
+      {"id": "PKA-GAY", "name": {"en": "Gayan", "fa": "گیان", "ps": "ګیان"}},
+      {"id": "PKA-ORG", "name": {"en": "Orgun", "fa": "ارگون", "ps": "ارګون"}},
+      {"id": "PKA-WAZ", "name": {"en": "Wazikhwa", "fa": "وازه خوا", "ps": "وازه خوا"}}
+    ]},
+    {"id": "PAN", "name": {"en": "Panjshir", "fa": "پنجشیر", "ps": "پنجشیر"}, "districts": [
+      {"id": "PAN-BAZ", "name": {"en": "Bazarak", "fa": "بازارک", "ps": "بازارک"}},
+      {"id": "PAN-ABS", "name": {"en": "Abshar", "fa": "آبشار", "ps": "آبشار"}},
+      {"id": "PAN-ANE", "name": {"en": "Anaba", "fa": "انابه", "ps": "انابه"}},
+      {"id": "PAN-KHE", "name": {"en": "Khenj", "fa": "خنج", "ps": "خنج"}},
+      {"id": "PAN-PAR", "name": {"en": "Paryan", "fa": "پریان", "ps": "پریان"}}
+    ]},
+    {"id": "PAR", "name": {"en": "Parwan", "fa": "پروان", "ps": "پروان"}, "districts": [
+      {"id": "PAR-CHA", "name": {"en": "Charikar", "fa": "چاریکار", "ps": "چاریکار"}},
+      {"id": "PAR-BAG", "name": {"en": "Bagram", "fa": "بگرام", "ps": "بګرام"}},
+      {"id": "PAR-JAB", "name": {"en": "Jabal Saraj", "fa": "جبل سراج", "ps": "جبل سراج"}},
+      {"id": "PAR-KOH", "name": {"en": "Koh Safi", "fa": "کوه صافی", "ps": "کوه صافي"}},
+      {"id": "PAR-SAL", "name": {"en": "Salang", "fa": "سالنگ", "ps": "سالنګ"}},
+      {"id": "PAR-SHI", "name": {"en": "Shinwari", "fa": "شینواری", "ps": "شینواري"}},
+      {"id": "PAR-SIA", "name": {"en": "Siah Gerd", "fa": "سیاه‌گرد", "ps": "سیاه ګرد"}}
+    ]},
+    {"id": "SAM", "name": {"en": "Samangan", "fa": "سمنگان", "ps": "سمنګان"}, "districts": [
+      {"id": "SAM-AYB", "name": {"en": "Aybak", "fa": "ایبک", "ps": "ایبک"}},
+      {"id": "SAM-DAR", "name": {"en": "Darah Sof Balla", "fa": "دره صوف بالا", "ps": "دره صوف بالا"}},
+      {"id": "SAM-DARP", "name": {"en": "Darah Sof Payan", "fa": "دره صوف پایین", "ps": "دره صوف پائین"}},
+      {"id": "SAM-FIR", "name": {"en": "Feroz Nakhchir", "fa": "فیروز نخچیر", "ps": "فیروز نخچیر"}},
+      {"id": "SAM-HAZ", "name": {"en": "Hazrat Sultan", "fa": "حضرت سلطان", "ps": "حضرت سلطان"}}
+    ]},
+    {"id": "SAR", "name": {"en": "Sar-e-Pol", "fa": "سرپل", "ps": "سرپل"}, "districts": [
+      {"id": "SAR-SAR", "name": {"en": "Sar-e-Pol", "fa": "سرپل", "ps": "سرپل"}},
+      {"id": "SAR-BAL", "name": {"en": "Balkhab", "fa": "بلخاب", "ps": "بلخاب"}},
+      {"id": "SAR-GOS", "name": {"en": "Gosfandi", "fa": "گوسفندی", "ps": "ګوسفندي"}},
+      {"id": "SAR-KOH", "name": {"en": "Kohistanat", "fa": "کوهستانات", "ps": "کوهستانات"}},
+      {"id": "SAR-SAN", "name": {"en": "Sangcharak", "fa": "سنگچارک", "ps": "سنګچارک"}},
+      {"id": "SAR-SAY", "name": {"en": "Sayyad", "fa": "سید", "ps": "سید"}}
+    ]},
+    {"id": "TAK", "name": {"en": "Takhar", "fa": "تخار", "ps": "تخار"}, "districts": [
+      {"id": "TAK-TAL", "name": {"en": "Taloqan", "fa": "تالقان", "ps": "تالقان"}},
+      {"id": "TAK-BAN", "name": {"en": "Bangi", "fa": "بنگي", "ps": "بنګي"}},
+      {"id": "TAK-CHA", "name": {"en": "Chal", "fa": "چال", "ps": "چال"}},
+      {"id": "TAK-DAS", "name": {"en": "Dasht-e-Qala", "fa": "دشت قلعه", "ps": "دشت کلا"}},
+      {"id": "TAK-FAR", "name": {"en": "Farkhar", "fa": "فرخار", "ps": "فرخار"}},
+      {"id": "TAK-HAZ", "name": {"en": "Hazar Sumuch", "fa": "هزارسموچ", "ps": "هزار سموچ"}}
+    ]},
+    {"id": "URU", "name": {"en": "Uruzgan", "fa": "ارزگان", "ps": "ارزګان"}, "districts": [
+      {"id": "URU-TAR", "name": {"en": "Tarinkot", "fa": "ترین‌کوت", "ps": "ترینکوټ"}},
+      {"id": "URU-CHA", "name": {"en": "Chora", "fa": "چوره", "ps": "چوره"}},
+      {"id": "URU-DEH", "name": {"en": "Dehrawud", "fa": "دهراود", "ps": "دهراود"}},
+      {"id": "URU-GIZ", "name": {"en": "Gizab", "fa": "گیزاب", "ps": "ګیزاب"}},
+      {"id": "URU-KHA", "name": {"en": "Khas Uruzgan", "fa": "خاص ارزگان", "ps": "خاص ارزګان"}}
+    ]},
+    {"id": "WAR", "name": {"en": "Wardak", "fa": "میدان وردک", "ps": "میدان وردګ"}, "districts": [
+      {"id": "WAR-MAI", "name": {"en": "Maidan Shahr", "fa": "میدان شهر", "ps": "میدان ښار"}},
+      {"id": "WAR-CHK", "name": {"en": "Chak-e-Wardak", "fa": "چک وردک", "ps": "چک وردګ"}},
+      {"id": "WAR-DAY", "name": {"en": "Day Mirdad", "fa": "دای میرداد", "ps": "دای میرداد"}},
+      {"id": "WAR-HES", "name": {"en": "Hesa-ye-Awal Behsud", "fa": "حصه اول بهسود", "ps": "حصه اول بهسود"}},
+      {"id": "WAR-JAG", "name": {"en": "Jaghatu", "fa": "جغتو", "ps": "جغتو"}},
+      {"id": "WAR-NER", "name": {"en": "Nerkh", "fa": "نرخ", "ps": "نرخ"}}
+    ]},
+    {"id": "ZAB", "name": {"en": "Zabul", "fa": "زابل", "ps": "زابل"}, "districts": [
+      {"id": "ZAB-QAL", "name": {"en": "Qalat", "fa": "قلات", "ps": "کلات"}},
+      {"id": "ZAB-ARG", "name": {"en": "Arghandab", "fa": "ارغنداب", "ps": "ارغنداب"}},
+      {"id": "ZAB-DAY", "name": {"en": "Daychopan", "fa": "دایچوپان", "ps": "دایچوپان"}},
+      {"id": "ZAB-SHA", "name": {"en": "Shah Joy", "fa": "شاه‌جوی", "ps": "شاه جوي"}},
+      {"id": "ZAB-SHU", "name": {"en": "Shinkay", "fa": "شینکی", "ps": "شینکي"}}
+    ]}
   ]
 }

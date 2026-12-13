@@ -30,7 +30,7 @@ $roles    = $roles ?? [];
         <!-- 1. BASIC INFO -->
         <section class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-4 md:p-6">
             <h2 class="font-semibold mb-4 pb-2 border-b border-slate-100 dark:border-slate-800">Basic Information</h2>
-            
+
             <div class="flex items-center gap-4 mb-4">
                 <div class="relative">
                     <?php if ($isEdit && !empty($employee['photo'])): ?>
@@ -75,6 +75,10 @@ $roles    = $roles ?? [];
                     <input name="phone" required value="<?= $v('phone') ?>" class="w-full border rounded-xl p-2.5 text-sm bg-white dark:bg-slate-800 dark:border-slate-700">
                 </div>
                 <div>
+                    <label class="block text-sm font-medium mb-1">Email</label>
+                    <input type="email" name="email" value="<?= $v('email') ?>" class="w-full border rounded-xl p-2.5 text-sm bg-white dark:bg-slate-800 dark:border-slate-700" placeholder="employee@example.com">
+                </div>
+                <div>
                     <label class="block text-sm font-medium mb-1">WhatsApp</label>
                     <input name="whatsapp" value="<?= $v('whatsapp') ?>" class="w-full border rounded-xl p-2.5 text-sm bg-white dark:bg-slate-800 dark:border-slate-700">
                 </div>
@@ -96,7 +100,7 @@ $roles    = $roles ?? [];
         <!-- 2. FACEBOOK -->
         <section class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-4 md:p-6">
             <h2 class="font-semibold mb-4 pb-2 border-b border-slate-100 dark:border-slate-800">Facebook (Optional)</h2>
-            
+
             <div class="flex items-center gap-4 mb-4">
                 <div>
                     <?php if ($isEdit && !empty($employee['facebook_image'])): ?>
@@ -130,7 +134,7 @@ $roles    = $roles ?? [];
         <!-- 3. CONTRACT & SALARY -->
         <section class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-4 md:p-6">
             <h2 class="font-semibold mb-4 pb-2 border-b border-slate-100 dark:border-slate-800">Contract & Salary</h2>
-            
+
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                 <div>
                     <label class="block text-sm font-medium mb-1">Contract Type *</label>
@@ -212,11 +216,9 @@ $roles    = $roles ?? [];
                     <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
                     Change Password
                 </h3>
-                <div class="flex gap-2">
+                <div class="flex flex-col sm:flex-row gap-2">
                     <input type="password" name="new_password" minlength="6" placeholder="New password (min 6 chars)" class="flex-1 border rounded-xl p-2.5 text-sm bg-white dark:bg-slate-800 dark:border-slate-700">
-                    <button type="submit" formaction="<?= url('employees', ['action' => 'changePassword']) ?>" class="bg-amber-500 hover:bg-amber-600 text-white rounded-xl px-4 py-2.5 text-sm font-medium whitespace-nowrap">
-                        Update Password
-                    </button>
+                    <button type="submit" formaction="<?= url('employees', ['action' => 'changePassword']) ?>" class="bg-amber-500 hover:bg-amber-600 text-white rounded-xl px-4 py-2.5 text-sm font-medium whitespace-nowrap">Update Password</button>
                 </div>
                 <input type="hidden" name="employee_id" value="<?= (int) $employee['id'] ?>">
             </div>
@@ -229,9 +231,10 @@ $roles    = $roles ?? [];
             <textarea name="description" rows="3" class="w-full border rounded-xl p-2.5 text-sm bg-white dark:bg-slate-800 dark:border-slate-700"><?= $v('description') ?></textarea>
         </section>
 
-        <div class="flex gap-2 pt-2">
-            <a href="<?= url('employees') ?>" class="border rounded-xl px-4 py-2.5 text-sm text-center hover:bg-slate-50 dark:hover:bg-slate-800">Cancel</a>
-            <button type="submit" class="bg-slate-800 hover:bg-slate-900 text-white rounded-xl px-5 py-2.5 text-sm font-medium ml-auto">
+        <!-- Submit buttons — responsive: stacked full-width on mobile, side-by-side on sm+ -->
+        <div class="flex flex-col-reverse sm:flex-row gap-2 pt-2">
+            <a href="<?= url('employees') ?>" class="w-full sm:w-auto border rounded-xl px-4 py-3 sm:py-2.5 text-sm text-center font-medium hover:bg-slate-50 dark:hover:bg-slate-800">Cancel</a>
+            <button type="submit" class="w-full sm:w-auto bg-slate-800 hover:bg-slate-900 text-white rounded-xl px-5 py-3 sm:py-2.5 text-sm font-medium sm:ml-auto">
                 <?= $isEdit ? 'Update Employee' : 'Create Employee' ?>
             </button>
         </div>

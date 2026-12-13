@@ -15,12 +15,12 @@ class CustomerController
         RoleMiddleware::handle(['super_admin', 'admin', 'manager', 'employee']);
         $q = trim($_GET['q'] ?? '');
         $list = $q !== '' ? Customer::search($q) : Customer::all();
-        render('customers/index', ['customers' => $list, 'q' => $q]);
+        \render('customers/index', ['customers' => $list, 'q' => $q]);
     }
     public function create(): void
     {
         RoleMiddleware::handle(['super_admin', 'admin', 'manager', 'employee']);
-        render('customers/form', [
+        \render('customers/form', [
             'customer' => null, 'provinces' => LocationService::provinces(), 'errors' => get_errors(),
         ]);
     }
@@ -50,7 +50,7 @@ class CustomerController
     {
         RoleMiddleware::handle(['super_admin', 'admin', 'manager', 'employee']);
         $c = Customer::find((int) ($_GET['id'] ?? 0)); if (!$c) redirect('index.php?page=customers');
-        render('customers/form', [
+        \render('customers/form', [
             'customer' => $c, 'provinces' => LocationService::provinces(), 'errors' => get_errors(),
         ]);
     }

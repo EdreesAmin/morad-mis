@@ -12,13 +12,13 @@ class DeliveryCompanyController
     public function index(): void
     {
         RoleMiddleware::handle(['super_admin', 'admin', 'manager']);
-        render('delivery-companies/index', ['companies' => DeliveryCompany::all()]);
+        \render('delivery-companies/index', ['companies' => DeliveryCompany::all()]);
     }
 
     public function create(): void
     {
         RoleMiddleware::handle(['super_admin', 'admin', 'manager']);
-        render('delivery-companies/form', [
+        \render('delivery-companies/form', [
             'company' => null, 
             'errors' => get_errors()
         ]);
@@ -51,7 +51,7 @@ class DeliveryCompanyController
             flash('error', 'Company not found.');
             redirect('index.php?page=delivery-companies');
         }
-        render('delivery-companies/show', [
+        \render('delivery-companies/show', [
             'company' => $c,
             'rates'   => DeliveryCompany::rates($id)
         ]);
@@ -63,7 +63,7 @@ class DeliveryCompanyController
         $c = DeliveryCompany::find((int) ($_GET['id'] ?? 0)); 
         if (!$c) redirect('index.php?page=delivery-companies');
         
-        render('delivery-companies/form', [
+        \render('delivery-companies/form', [
             'company'   => $c, 
             'rates'     => DeliveryCompany::rates((int) $c['id']),
             'provinces' => LocationService::provinces(), 
